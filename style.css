@@ -1,0 +1,190 @@
+:root {
+  --paper: #E8DCC3;      /* manila background */
+  --card: #FAF6EA;       /* index card white */
+  --ink: #2B2B26;        /* body ink */
+  --ink-soft: #6b6656;   /* secondary ink */
+  --stamp: #A13D2E;      /* rubber-stamp red, used sparingly */
+  --kraft: #C9B37E;      /* tape / divider */
+  --line: #d8cba9;
+
+  --font-display: 'Special Elite', 'Courier New', monospace;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image:
+    radial-gradient(rgba(0,0,0,0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+a { color: var(--stamp); }
+
+/* ---------- Header ---------- */
+.site-header { max-width: 780px; margin: 0 auto; padding: 32px 24px 8px; }
+
+.tab-strip { display: flex; gap: 6px; margin-bottom: 18px; }
+.tab {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  padding: 3px 10px 4px;
+  border-radius: 4px 4px 0 0;
+  background: var(--card);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stamp);
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+h1 em { font-style: normal; color: var(--stamp); }
+
+.lede { max-width: 56ch; color: var(--ink-soft); margin: 0 0 20px; }
+
+/* ---------- Buttons ---------- */
+.ghost-btn, .solid-btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+.ghost-btn:hover { background: rgba(0,0,0,0.05); }
+.ghost-btn.small { font-size: 12px; padding: 6px 12px; }
+.solid-btn {
+  background: var(--stamp);
+  border: 1px solid var(--stamp);
+  color: var(--card);
+}
+.solid-btn:hover { opacity: 0.9; }
+
+/* ---------- Case grid (index cards) ---------- */
+.case-grid {
+  max-width: 780px;
+  margin: 24px auto 80px;
+  padding: 0 24px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.case-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 18px 20px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease;
+}
+.case-card:hover { transform: translateY(-2px); }
+.case-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 20px;
+  width: 46px; height: 8px;
+  background: var(--kraft);
+  border-radius: 0 0 3px 3px;
+}
+.case-card .cat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--stamp);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin: 10px 0 8px;
+}
+.case-card h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 17px; }
+.case-card p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+/* ---------- Detail view ---------- */
+.detail-view { max-width: 700px; margin: 40px auto 100px; padding: 0 24px; }
+.back-link { font-family: var(--font-mono); font-size: 13px; display: inline-block; margin-bottom: 24px; }
+.detail-view .cat {
+  font-family: var(--font-mono); font-size: 12px; color: var(--stamp);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.detail-view h1 { margin: 10px 0 16px; }
+.detail-view .standfirst { font-size: 18px; color: var(--ink-soft); margin-bottom: 24px; }
+.detail-view .prompt {
+  border-left: 3px solid var(--stamp);
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  background: var(--card);
+  margin-bottom: 28px;
+}
+.detail-view section { margin-bottom: 26px; }
+.detail-view section h2 { font-family: var(--font-display); font-size: 19px; margin-bottom: 8px; }
+
+/* ---------- Modals ---------- */
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(20, 18, 12, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; z-index: 50;
+}
+.modal-card {
+  background: var(--card);
+  border-radius: 6px;
+  padding: 28px;
+  max-width: 380px; width: 100%;
+  position: relative;
+  max-height: 86vh;
+  overflow-y: auto;
+}
+.modal-card-wide { max-width: 560px; }
+.modal-close {
+  position: absolute; top: 14px; right: 14px;
+  background: none; border: none; cursor: pointer; font-size: 16px;
+}
+.modal-card h2 { font-family: var(--font-display); margin-top: 0; }
+.modal-hint { font-size: 13px; color: var(--ink-soft); }
+.modal-card input, .modal-card textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  margin: 6px 0 14px;
+  background: var(--paper);
+}
+.modal-card label { display: block; font-size: 13px; font-family: var(--font-mono); color: var(--ink-soft); }
+.modal-actions { display: flex; gap: 10px; margin-top: 8px; }
+.error-text { color: var(--stamp); font-size: 13px; }
+#codeOutput { font-family: var(--font-mono); font-size: 12px; margin-top: 14px; }
+
+.section-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.section-row input, .section-row textarea { margin: 0; }
+.section-row .remove-section { align-self: flex-start; }
+
+@media (max-width: 480px) {
+  .case-grid { grid-template-columns: 1fr; }
+}

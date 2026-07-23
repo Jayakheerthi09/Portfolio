@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Notebook — Product Casework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="tab-strip" aria-hidden="true">
+      <span class="tab">A</span><span class="tab">B</span><span class="tab">C</span><span class="tab">D</span>
+    </div>
+    <div class="header-inner">
+      <p class="eyebrow">Case Notebook · Product Casework</p>
+      <h1>How I reason through <em>messy</em> product problems.</h1>
+      <p class="lede">A working folder of cases I've thought through end to end — the actual structure of the reasoning, not a tidied-up summary.</p>
+      <button id="unlockBtn" class="ghost-btn">+ Add a case</button>
+    </div>
+  </header>
+
+  <main id="listView" class="list-view">
+    <div id="caseGrid" class="case-grid"></div>
+  </main>
+
+  <main id="detailView" class="detail-view" hidden>
+    <a href="#/" class="back-link">← All cases</a>
+    <article id="detailContent"></article>
+  </main>
+
+  <!-- Password gate -->
+  <div id="unlockModal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" data-close>✕</button>
+      <h2>Enter password</h2>
+      <p class="modal-hint">This unlocks adding and editing cases on this device.</p>
+      <input id="passwordInput" type="password" placeholder="Password">
+      <div class="modal-actions">
+        <button id="unlockConfirm" class="solid-btn">Unlock</button>
+        <button class="ghost-btn" data-close>Cancel</button>
+      </div>
+      <p id="unlockError" class="error-text" hidden>That's not it — try again.</p>
+    </div>
+  </div>
+
+  <!-- Add / edit case -->
+  <div id="editModal" class="modal" hidden>
+    <div class="modal-card modal-card-wide">
+      <button class="modal-close" data-close>✕</button>
+      <h2>Add a case</h2>
+      <p class="modal-hint">Fill this in and hit <strong>Add to site</strong> to see it instantly on this device. To keep it for everyone, hit <strong>Copy code</strong> and paste the block into the <code>CASES</code> array in <code>data.js</code>, then commit.</p>
+
+      <label>Title <input id="f_title" type="text" placeholder="e.g. Prioritizing a broken onboarding funnel"></label>
+      <label>Category <input id="f_category" type="text" placeholder="e.g. Growth · Prioritization"></label>
+      <label>One-line summary <input id="f_summary" type="text" placeholder="A single sentence describing the case"></label>
+      <label>Standfirst (intro paragraph) <textarea id="f_standfirst" rows="3" placeholder="Set up the scenario in 2-3 sentences"></textarea></label>
+      <label>Interview prompt (optional) <textarea id="f_prompt" rows="2" placeholder="The exact question, if this came from a real interview"></textarea></label>
+
+      <div id="sectionsWrap">
+        <h3>Sections</h3>
+        <div id="sectionsList"></div>
+        <button id="addSectionBtn" class="ghost-btn small">+ Add section</button>
+      </div>
+
+      <div class="modal-actions">
+        <button id="addToSiteBtn" class="solid-btn">Add to site</button>
+        <button id="copyCodeBtn" class="ghost-btn">Copy code</button>
+      </div>
+      <textarea id="codeOutput" rows="8" readonly placeholder="Paste this into the CASES array in data.js" hidden></textarea>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
